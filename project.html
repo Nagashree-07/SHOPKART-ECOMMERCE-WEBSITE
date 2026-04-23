@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ShopKart - Online Store</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+
+<style>
+
+/* ================= BASIC ================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#f2f2f2;
+}
+
+/* ================= HEADER ================= */
+
+header{
+background:#131921;
+color:white;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 30px;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+color:orange;
+}
+
+.search{
+width:35%;
+display:flex;
+}
+
+.search input{
+width:100%;
+padding:8px;
+border:none;
+outline:none;
+}
+
+.search button{
+background:orange;
+border:none;
+padding:8px 15px;
+cursor:pointer;
+}
+
+.nav a{
+color:white;
+margin:0 8px;
+text-decoration:none;
+font-size:14px;
+}
+
+.banner{
+    background:url("https://img.freepik.com/premium-photo/flat-lay-with-woman-fashion-accessories-yellow-colors-fashion-online-beauty-blog-summer-style-shopping-trends-concept_72402-4372.jpg");
+    height:350px;
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    padding-left:60px;
+}
+
+.banner-text{
+    background:rgba(0,0,0,0.6);
+    color:white;
+    padding:30px;
+    border-radius:10px;
+}
+
+.banner-text h1{
+    font-size:40px;
+}
+
+.banner-text button{
+    margin-top:15px;
+    padding:10px 20px;
+    background:#ff9900;
+    border:none;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+
+
+.cart-count{
+background:red;
+padding:2px 6px;
+border-radius:50%;
+}
+
+/* ================= PAGES ================= */
+
+.page{
+display:none;
+padding:30px;
+}
+
+/* ================= SLIDER ================= */
+
+.slider img{
+width:100%;
+height:420px;
+object-fit:cover;
+border-radius:10px;
+margin-bottom:30px;
+}
+
+/* ================= CATEGORIES ================= */
+
+.categories{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+padding:25px;
+background:white;
+border-radius:12px;
+margin-bottom:30px;
+}
+
+.cat-box{
+background:#f7f7f7;
+padding:15px;
+border-radius:12px;
+text-align:center;
+cursor:pointer;
+transition:0.3s;
+}
+
+.cat-box:hover{
+transform:scale(1.05);
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.cat-box img{
+width:100%;
+height:170px;
+object-fit:cover;
+border-radius:10px;
+}
+
+.cat-box h3{
+margin-top:10px;
+}
+
+/* ================= PRODUCTS ================= */
+
+.product-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.card{
+background:white;
+padding:15px;
+border-radius:12px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+text-align:center;
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.card img{
+width:100%;
+height:200px;
+object-fit:cover;
+border-radius:10px;
+}
+
+.card h3{
+margin:10px 0;
+}
+
+.card p{
+color:green;
+font-weight:bold;
+}
+
+.card button{
+margin:5px;
+padding:7px 15px;
+border:none;
+cursor:pointer;
+border-radius:5px;
+}
+
+.buy{
+background:orange;
+}
+
+.cart{
+background:#131921;
+color:white;
+}
+
+/* ================= DEALS ================= */
+
+.deals h2{
+margin-bottom:20px;
+color:#ff6600;
+}
+
+/* ================= CART ================= */
+
+table{
+width:100%;
+background:white;
+border-collapse:collapse;
+}
+
+th,td{
+padding:10px;
+border:1px solid #ddd;
+text-align:center;
+}
+
+/* ================= PAYMENT ================= */
+
+.payment{
+background:white;
+padding:20px;
+max-width:400px;
+margin:auto;
+border-radius:12px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.payment input{
+width:100%;
+margin:8px 0;
+padding:8px;
+}
+
+.payment button{
+width:100%;
+background:green;
+color:white;
+padding:10px;
+border:none;
+cursor:pointer;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+background:#131921;
+color:white;
+padding:20px;
+text-align:center;
+margin-top:40px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+<div class="logo">ShopKart</div>
+
+<div class="search">
+<input type="text" placeholder="Search Products...">
+<button>Search</button>
+</div>
+
+<div class="nav">
+
+<a href="#" onclick="showHome()">Home</a>
+<a href="#" onclick="showFashion()">Fashion</a>
+<a href="#" onclick="showElectronics()">Electronics</a>
+<a href="#" onclick="showOrders()">Orders</a>
+<a href="#" onclick="showService()">Help</a>
+
+<a href="#" onclick="showCart()">
+Cart <span class="cart-count" id="count">0</span>
+</a>
+
+</div>
+
+</header>
+
+<!-- ================= HOME ================= -->
+<!-- BANNER -->
+
+<div class="banner">
+
+<div class="banner-text">
+
+<h1>Big Sale Up to 50% Off</h1>
+
+<p>Shop latest products at best prices</p>
+
+<button>Shop Now</button>
+
+</div>
+
+</div>
+
+
+<div id="homePage" class="page">
+
+<!-- CATEGORIES -->
+
+<div class="categories">
+
+<div class="cat-box" onclick="showFashion()">
+<img src="https://img.freepik.com/free-photo/female-friends-out-shopping-together_53876-25041.jpg?semt=ais_hybrid&w=740&q=80">
+<h3>Fashion</h3>
+</div>
+
+<div class="cat-box" onclick="showElectronics()">
+<img src="https://t4.ftcdn.net/jpg/03/64/41/07/360_F_364410756_Ev3WoDfNyxO9c9n4tYIsU5YBQWAP3UF8.jpg">
+<h3>Electronics</h3>
+</div>
+
+<div class="cat-box">
+<img src="https://thumbs.dreamstime.com/b/design-scandinavian-interior-living-room-grey-sofa-wooden-commode-coffee-table-elegant-accessories-bright-painting-176623829.jpg">
+<h3>Home</h3>
+</div>
+
+<div class="cat-box">
+<img src="https://static01.nyt.com/images/2023/03/12/books/00SPRING-BOOKS-NONFICTION/00SPRING-BOOKS-NONFICTION-superJumbo.jpg">
+<h3>Books</h3>
+</div>
+
+</div>
+
+<!-- DEALS -->
+
+<div class="deals">
+
+<h2>🔥 Today's Deals</h2>
+
+<div class="product-grid">
+
+<div class="card">
+<img src="https://i.etsystatic.com/24683472/r/il/0cdfeb/4602375106/il_fullxfull.4602375106_lo9i.jpg">
+<h3>Laptop</h3>
+<p>₹45,000</p>
+<button class="buy" onclick="buyNow('Laptop',45000)">Buy Now</button>
+<button class="cart" onclick="addCart('Laptop',45000)">Add Cart</button>
+</div>
+
+<div class="card">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDc2TMf_rRTqhTvwpR7Ol0dx15v_HwHOqucA&s">
+<h3>Smartphone</h3>
+<p>₹18,000</p>
+<button class="buy" onclick="buyNow('Smartphone',18000)">Buy Now</button>
+<button class="cart" onclick="addCart('Smartphone',18000)">Add Cart</button>
+</div>
+
+<div class="card">
+<img src="https://st2.depositphotos.com/16738092/44612/i/450/depositphotos_446121236-stock-photo-modern-white-headphone-on-yellow.jpg">
+<h3>Headphones</h3>
+<p>₹2,500</p>
+<button class="buy" onclick="buyNow('Headphones',2500)">Buy Now</button>
+<button class="cart" onclick="addCart('Headphones',2500)">Add Cart</button>
+</div>
+
+<div class="card">
+<img src= "https://images.pexels.com/photos/29765797/pexels-photo-29765797/free-photo-of-vintage-kodak-camera-on-pink-aesthetic-desk.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1">
+<h3>Camera</h3>
+<p>₹22,000</p>
+<button class="buy" onclick="buyNow('Camera',22000)">Buy Now</button>
+<button class="cart" onclick="addCart('Camera',22000)">Add Cart</button>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ================= FASHION ================= -->
+
+<div id="fashionPage" class="page">
+
+<h2>👗 Fashion Store</h2><br>
+
+<div class="product-grid">
+
+<div class="card">
+<img src="https://www.andindia.com/on/demandware.static/-/Sites-AND-Library/default/dw4aa0efd8/images/EOSS/EOSS_8_JAN/HEADER_desktop.jpg">
+<h3>Dress</h3>
+<p>₹1,200</p>
+<button class="buy" onclick="buyNow('Dress',1200)">Buy</button>
+</div>
+
+<div class="card">
+<img src="https://kxadmin.metroshoes.com/product/25-11011334/550/25-11011334LA45.jpg">
+<h3>Shoes</h3>
+<p>₹1,800</p>
+<button class="buy" onclick="buyNow('Shoes',1800)">Buy</button>
+</div>
+
+</div>
+
+</div>
+
+<!-- ================= ELECTRONICS ================= -->
+
+<div id="electronicsPage" class="page">
+
+<h2>🔌 Electronics</h2><br>
+
+<div class="product-grid">
+
+<div class="card">
+<img src="https://png.pngtree.com/thumb_back/fw800/background/20250523/pngtree-a-white-smartwatch-with-sleek-design-and-black-screen-rests-on-image_17331417.jpg">
+<h3>Smart Watch</h3>
+<p>₹4,500</p>
+<button class="buy" onclick="buyNow('Watch',4500)">Buy</button>
+</div>
+
+<div class="card">
+<img src="https://cellecor.com/cdn/shop/collections/SMART_TV_c894f43f-c83a-4eda-9c4b-8799c3692a79.png?v=1769501583">
+<h3>Smart TV</h3>
+<p>₹32,000</p>
+<button class="buy" onclick="buyNow('TV',32000)">Buy</button>
+</div>
+
+</div>
+
+</div>
+
+<!-- ================= CART ================= -->
+
+<div id="cartPage" class="page">
+
+<h2>🛒 Your Cart</h2><br>
+
+<table>
+
+<tr>
+<th>Product</th>
+<th>Price</th>
+</tr>
+
+<tbody id="cartItems"></tbody>
+
+</table>
+
+<h3>Total: ₹<span id="total">0</span></h3><br>
+
+<button class="buy" onclick="showCheckout()">Proceed Payment</button>
+
+</div>
+
+<!-- ================= CHECKOUT ================= -->
+
+<div id="checkoutPage" class="page">
+
+<h2>💳 Checkout</h2><br>
+
+<div class="payment">
+
+<input placeholder="Card Number">
+<input placeholder="Expiry Date">
+<input placeholder="CVV">
+
+<p style="text-align:center">OR</p>
+
+<input placeholder="UPI ID">
+
+<button onclick="pay()">Pay Now</button>
+
+</div>
+
+</div>
+
+<!-- ================= ORDERS ================= -->
+
+<div id="ordersPage" class="page">
+
+<h2>📦 Your Orders</h2><br>
+
+<ul id="orderList"></ul>
+
+</div>
+
+<!-- ================= SERVICE ================= -->
+
+<div id="servicePage" class="page">
+
+<h2>📞 Customer Service</h2><br>
+
+<p>Phone: 1800-123-456</p>
+<p>Email: support@shopkart.com</p>
+<p>24/7 Support Available</p>
+
+</div>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+<p>© 2026 ShopKart | All Rights Reserved</p>
+
+</footer>
+
+<script>
+
+/* ================= DATA ================= */
+
+let cart=[];
+let orders=[];
+let total=0;
+
+/* ================= CART ================= */
+
+function addCart(name,price){
+
+cart.push({name,price});
+total+=price;
+
+document.getElementById("count").innerText=cart.length;
+
+alert("Added to cart");
+
+}
+
+/* ================= BUY NOW ================= */
+
+function buyNow(name,price){
+
+cart=[];
+total=0;
+
+cart.push({name,price});
+total=price;
+
+document.getElementById("count").innerText=1;
+
+showCheckout();
+
+}
+
+/* ================= NAVIGATION ================= */
+
+function hideAll(){
+
+document.querySelectorAll('.page').forEach(p=>{
+p.style.display="none";
+});
+
+}
+
+function showHome(){
+hideAll();
+document.getElementById("homePage").style.display="block";
+}
+
+function showFashion(){
+hideAll();
+document.getElementById("fashionPage").style.display="block";
+}
+
+function showElectronics(){
+hideAll();
+document.getElementById("electronicsPage").style.display="block";
+}
+
+function showCart(){
+
+hideAll();
+
+document.getElementById("cartPage").style.display="block";
+
+let data="";
+
+cart.forEach(item=>{
+data+=`<tr><td>${item.name}</td><td>₹${item.price}</td></tr>`;
+});
+
+document.getElementById("cartItems").innerHTML=data;
+document.getElementById("total").innerText=total;
+
+}
+
+function showCheckout(){
+
+if(cart.length==0){
+alert("Cart is empty!");
+return;
+}
+
+hideAll();
+document.getElementById("checkoutPage").style.display="block";
+
+}
+
+function showOrders(){
+
+hideAll();
+
+document.getElementById("ordersPage").style.display="block";
+
+let list="";
+
+orders.forEach(o=>{
+list+=`<li>${o.name} - ₹${o.price}</li>`;
+});
+
+document.getElementById("orderList").innerHTML=list;
+
+}
+
+function showService(){
+hideAll();
+document.getElementById("servicePage").style.display="block";
+}
+
+/* ================= PAYMENT ================= */
+
+function pay(){
+
+cart.forEach(item=>{
+orders.push(item);
+});
+
+alert("Payment Successful 🎉");
+
+cart=[];
+total=0;
+
+document.getElementById("count").innerText=0;
+
+showHome();
+
+}
+
+/* ================= LOAD ================= */
+
+showHome();
+
+</script>
+
+</body>
+</html>
